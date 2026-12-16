@@ -1,0 +1,206 @@
+{
+  "orders": {
+    "rows": 99441,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "order_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "order_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "customer_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "order_status",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "order_purchase_timestamp",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  },
+  "order_items": {
+    "rows": 112650,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "order_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "product_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_compound_columns_to_be_unique",
+        "column": "['order_id', 'order_item_id']",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "price",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "freight_value",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  },
+  "order_payments": {
+    "rows": 103886,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "order_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_compound_columns_to_be_unique",
+        "column": "['order_id', 'payment_sequential']",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "payment_type",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "payment_value",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  },
+  "customers": {
+    "rows": 99441,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "customer_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "customer_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_value_lengths_to_equal",
+        "column": "customer_state",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  },
+  "products": {
+    "rows": 32951,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "product_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "product_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "product_category_name",
+        "success": true,
+        "unexpected_count": 610,
+        "unexpected_percent": 1.8512336499650999
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "product_weight_g",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  },
+  "sellers": {
+    "rows": 3095,
+    "success": true,
+    "checks": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "seller_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_values_to_be_unique",
+        "column": "seller_id",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      },
+      {
+        "expectation": "expect_column_value_lengths_to_equal",
+        "column": "seller_state",
+        "success": true,
+        "unexpected_count": 0,
+        "unexpected_percent": 0
+      }
+    ]
+  }
+}

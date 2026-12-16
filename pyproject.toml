@@ -6,8 +6,11 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "confluent-kafka>=2.16.2",
+    "deltalake>=1.7.0",
+    "great-expectations>=1.25.0",
     "pandas>=3.1.2",
     "psycopg2-binary>=2.9.13",
+    "pyarrow>=26.0.1",
     "pyspark==3.5.3",
     "sqlalchemy>=2.1.9",
 ]
