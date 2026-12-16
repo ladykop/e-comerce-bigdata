@@ -1,0 +1,20 @@
+{
+  "name": "olist-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "shop",
+    "database.password": "shop",
+    "database.dbname": "shopdb",
+    "topic.prefix": "shop",
+    "slot.name": "debezium_olist",
+    "table.include.list": "public.orders,public.order_items,public.order_payments,public.customers,public.products,public.sellers",
+    "snapshot.mode": "initial",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}
