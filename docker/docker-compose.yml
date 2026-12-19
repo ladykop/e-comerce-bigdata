@@ -89,22 +89,41 @@ services:
     volumes:
       - mlflowdata:/mlflow
 
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow.Dockerfile
+    image: bigdata-airflow:2.10.3
+    command: standalone
+    depends_on:
+      - spark
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    volumes:
+      - ../airflow/dags:/opt/airflow/dags
+      - ../quality:/opt/quality
+
   spark:
     build:
       context: .
       dockerfile: spark.Dockerfile
     image: bigdata-spark:3.5.3
     user: root
-    command: sleep infinity
+    command: python3 /opt/runner/job_runner.py
     depends_on:
       - kafka
       - minio
     ports:
       - "4040:4040"
+      - "8000:8000"
     environment:
       PYTHONPATH: /opt
     volumes:
       - ../spark/jobs:/opt/jobs
+      - ../spark/runner:/opt/runner
       - ../common:/opt/common
       - ../data:/opt/data:ro
       - ./spark-defaults.conf:/opt/spark/conf/spark-defaults.conf

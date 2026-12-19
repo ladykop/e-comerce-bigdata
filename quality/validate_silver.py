@@ -1,6 +1,7 @@
 import json
 import sys
 from pathlib import Path
+import os
 
 import great_expectations as gx
 import great_expectations.expectations as gxe
@@ -10,7 +11,7 @@ ZONE = sys.argv[1] if len(sys.argv) > 1 else "silver"
 
 # Accès à MinIO depuis ton PC
 STORAGE = {
-    "AWS_ENDPOINT_URL": "http://localhost:9000",
+    "AWS_ENDPOINT_URL": os.environ.get("S3_ENDPOINT", "http://localhost:9000"),
     "AWS_ACCESS_KEY_ID": "minioadmin",
     "AWS_SECRET_ACCESS_KEY": "minioadmin",
     "AWS_REGION": "us-east-1",
