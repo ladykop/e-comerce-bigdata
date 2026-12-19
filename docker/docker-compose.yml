@@ -67,8 +67,33 @@ services:
       mc alias set local http://minio:9000 minioadmin minioadmin &&
       mc mb --ignore-existing local/lakehouse"
 
+  mlflow:
+    build:
+      context: .
+      dockerfile: mlflow.Dockerfile
+    image: bigdata-mlflow:2.16.2
+    depends_on:
+      - minio
+    ports:
+      - "5000:5000"
+    environment:
+      MLFLOW_S3_ENDPOINT_URL: http://minio:9000
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      AWS_DEFAULT_REGION: us-east-1
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination s3://lakehouse/mlflow-artifacts
+      --serve-artifacts
+    volumes:
+      - mlflowdata:/mlflow
+
   spark:
-    image: apache/spark:3.5.3-python3
+    build:
+      context: .
+      dockerfile: spark.Dockerfile
+    image: bigdata-spark:3.5.3
     user: root
     command: sleep infinity
     depends_on:
@@ -91,3 +116,4 @@ volumes:
   miniodata:
   ivycache:
   kafkadata:
+  mlflowdata:
