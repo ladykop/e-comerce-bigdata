@@ -81,6 +81,7 @@ services:
     volumes:
       - ../spark/jobs:/opt/jobs
       - ../common:/opt/common
+      - ../data:/opt/data:ro
       - ./spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
       - ivycache:/tmp/.ivy
       - ../spark/jars/aws-java-sdk-bundle-1.12.262.jar:/opt/spark/jars/aws-java-sdk-bundle-1.12.262.jar
