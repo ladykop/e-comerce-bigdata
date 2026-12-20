@@ -55,6 +55,8 @@ with DAG(
     # --- Machine Learning ---
     ml_features = task("ml_features", "ml_features.py")
     ml_experiments = task("ml_experiments", "ml_experiments.py")
+    export_restitution = task("export_restitution", "export_restitution.py")
+    [gold_serving, gold_cube, ml_experiments] >> export_restitution
 
     check_debezium >> bronze_cdc >> silver_staging >> quality_gate >> promote_silver
     bronze_orders >> silver_orders
