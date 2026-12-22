@@ -1,4 +1,5 @@
 from common.spark_session import get_spark
+from pyspark.sql import functions as F
 
 spark = get_spark("export-restitution")
 G = "s3a://lakehouse/gold/"
@@ -19,3 +20,11 @@ for pg_table, delta_name in TABLES.items():
         .option("truncate", "true")        # garde les vues : on vide la table sans la supprimer
         .mode("overwrite").save())
     print(f"{pg_table} : {df.count()} lignes exportées")
+
+(spark.range(1).select(F.current_timestamp().alias("exported_at"))
+    .write.format("jdbc")
+    .option("url", URL).option("dbtable", "export_log")
+    .option("user", "shop").option("password", "shop")
+    .option("driver", "org.postgresql.Driver")
+    .mode("append").save())
+print("export_log : horodatage enregistré")

@@ -89,6 +89,37 @@ services:
     volumes:
       - mlflowdata:/mlflow
 
+  superset:
+    build:
+      context: .
+      dockerfile: superset.Dockerfile
+    image: bigdata-superset:6.0.0
+    depends_on:
+      - postgres
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+      - supersetdata:/app/superset_home
+    command: >
+      bash -c "superset db upgrade &&
+      (superset fab create-admin --username admin --firstname Admin --lastname Admin --email admin@example.com --password admin || true) &&
+      superset init &&
+      /usr/bin/run-server.sh"
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafanadata:/var/lib/grafana
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+
   airflow:
     build:
       context: .
@@ -121,6 +152,7 @@ services:
       - "8000:8000"
     environment:
       PYTHONPATH: /opt
+      PII_SALT: ${PII_SALT:?definir PII_SALT dans docker/.env}
     volumes:
       - ../spark/jobs:/opt/jobs
       - ../spark/runner:/opt/runner
@@ -136,3 +168,5 @@ volumes:
   ivycache:
   kafkadata:
   mlflowdata:
+  supersetdata:
+  grafanadata:

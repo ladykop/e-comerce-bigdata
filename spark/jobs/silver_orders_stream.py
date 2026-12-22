@@ -1,5 +1,6 @@
 from pyspark.sql import functions as F
 from common.spark_session import get_spark
+from common.privacy import pseudonymize
 
 spark = get_spark("silver-orders-stream")
 
@@ -17,6 +18,7 @@ parsed = (
     bronze.select(F.from_json("value", SCHEMA).alias("e"), "kafka_ts", "ingestion_ts")
     .select("e.*", "kafka_ts", "ingestion_ts")
     .withColumn("event_ts", F.to_timestamp("event_ts"))
+    .withColumn("customer_id", pseudonymize("customer_id"))
     .dropDuplicates(["order_id"])
 )
 

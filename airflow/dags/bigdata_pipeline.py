@@ -23,6 +23,7 @@ with DAG(
     schedule=None,            # déclenchement manuel (ou "@daily" en production)
     catchup=False,
     max_active_tasks=1,       # un job Spark à la fois : évite de saturer la mémoire
+    max_active_runs=1,
     tags=["bigdata"],
 ) as dag:
     # --- Voie historique (CDC) ---

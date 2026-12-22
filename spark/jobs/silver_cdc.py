@@ -1,11 +1,13 @@
 from pyspark.sql import Window
 from pyspark.sql import functions as F
 from common.spark_session import get_spark
+from common.privacy import pseudonymize
 
 # Pour chaque table : clé primaire, colonnes (nom -> type) et colonnes de date à convertir
 SPEC = {
     "orders": {
         "pk": ["order_id"],
+        "hash": ["order_id"],
         "cols": {
             "order_id": "string", "customer_id": "string", "order_status": "string",
             "order_purchase_timestamp": "string", "order_approved_at": "string",
@@ -37,6 +39,8 @@ SPEC = {
     },
     "customers": {
         "pk": ["customer_id"],
+        "hash": ["customer_id", "customer_unique_id"],
+        "drop": ["customer_zip_code_prefix", "customer_city"],
         "cols": {
             "customer_id": "string", "customer_unique_id": "string",
             "customer_zip_code_prefix": "bigint", "customer_city": "string",
@@ -95,6 +99,11 @@ for table, spec in SPEC.items():
     # 4) Typer les dates
     for c in spec["ts"]:
         silver = silver.withColumn(c, F.to_timestamp(F.col(c)))
+
+        # RGPD : pseudonymisation des identifiants et minimisation des champs
+    for c in spec.get("hash", []):
+        silver = silver.withColumn(c, pseudonymize(c))
+    silver = silver.drop(*spec.get("drop", []))
 
     silver = silver.withColumn("silver_ts", F.current_timestamp())
 

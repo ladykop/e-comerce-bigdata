@@ -12,3 +12,5 @@ data/
 .env
 # Spark JARs
 spark/jars/*.jar
+docker/superset_config.py
+docker/.env

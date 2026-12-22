@@ -1,0 +1,13 @@
+apiVersion: 1
+datasources:
+  - name: Restitution
+    type: postgres
+    access: proxy
+    url: postgres:5432
+    user: shop
+    jsonData:
+      database: restitution
+      sslmode: disable
+      postgresVersion: 1600
+    secureJsonData:
+      password: shop
