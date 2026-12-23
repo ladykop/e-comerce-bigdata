@@ -1,0 +1,25 @@
+﻿layer,table_path,description,owner,personal_data,access
+bronze,bronze/cdc_customers,"Messages Debezium bruts (clients), sans transformation","Membre A (ingestion, lakehouse, qualit├®)","oui, identifiants bruts",restreint (r├┤le d'ing├®nierie)
+bronze,bronze/cdc_order_items,"Messages Debezium bruts (lignes de commande), sans transformation","Membre A (ingestion, lakehouse, qualit├®)",non,restreint (r├┤le d'ing├®nierie)
+bronze,bronze/cdc_order_payments,"Messages Debezium bruts (paiements), sans transformation","Membre A (ingestion, lakehouse, qualit├®)",non,restreint (r├┤le d'ing├®nierie)
+bronze,bronze/cdc_orders,"Messages Debezium bruts (commandes), sans transformation","Membre A (ingestion, lakehouse, qualit├®)","oui, identifiants bruts",restreint (r├┤le d'ing├®nierie)
+bronze,bronze/cdc_products,"Messages Debezium bruts (produits), sans transformation","Membre A (ingestion, lakehouse, qualit├®)",non,restreint (r├┤le d'ing├®nierie)
+bronze,bronze/cdc_sellers,"Messages Debezium bruts (vendeurs), sans transformation","Membre A (ingestion, lakehouse, qualit├®)",non,restreint (r├┤le d'ing├®nierie)
+bronze,bronze/ref_category,Traduction des cat├®gories de produits (fichier Olist),"Membre A (ingestion, lakehouse, qualit├®)",non,interne
+bronze,bronze/stream_orders,├ëv├®nements de commande bruts du flux temps r├®el,"Membre A (ingestion, lakehouse, qualit├®)","oui, identifiants bruts",restreint (r├┤le d'ing├®nierie)
+gold,gold/demand_forecast,Pr├®visions de demande et baselines sur la p├®riode de test,"Membre B (analytics, ML)",non,large (restitution)
+gold,gold/fact_sales,Table de faits : un article vendu par ligne,"Membre B (analytics, ML)",non,large (restitution)
+gold,gold/ml_features,"Variables du mod├¿le de pr├®vision (retards, moyennes, calendrier)","Membre B (analytics, ML)",non,large (restitution)
+gold,gold/sales_cube,"Cube analytique (mois, cat├®gorie, ├®tat), sous-totaux inclus","Membre B (analytics, ML)",non,large (restitution)
+gold,gold/sales_serving,Vue de service : fusion batch + speed (le batch fait foi),"Membre B (analytics, ML)",non,large (restitution)
+gold,gold/sales_weekly_category,"Ventes hebdomadaires par cat├®gorie, voie batch (historique)","Membre B (analytics, ML)",non,large (restitution)
+gold,gold/sales_weekly_category_speed,"Ventes hebdomadaires par cat├®gorie, voie speed (temps r├®el)","Membre B (analytics, ML)",non,large (restitution)
+silver,silver/customers,"Clients nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)","oui, pseudonymis├®es",interne
+silver,silver/order_items,"Lignes de commande nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)",non,interne
+silver,silver/order_payments,"Paiements nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)",non,interne
+silver,silver/orders,"Commandes nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)","oui, pseudonymis├®es",interne
+silver,silver/products,"Produits nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)",non,interne
+silver,silver/ref_category,R├®f├®rentiel des cat├®gories (portugais vers anglais),"Membre A (ingestion, lakehouse, qualit├®)",non,interne
+silver,silver/sellers,"Vendeurs nettoy├®es, d├®doublonn├®es, typ├®es, contr├┤l├®es (Great Expectations)","Membre A (ingestion, lakehouse, qualit├®)",non,interne
+silver,silver/stream_orders,"Commandes temps r├®el valides, d├®doublonn├®es","Membre A (ingestion, lakehouse, qualit├®)","oui, pseudonymis├®es",interne
+silver,silver/stream_orders_rejected,"Commandes temps r├®el rejet├®es, avec la raison du rejet (quarantaine)","Membre A (ingestion, lakehouse, qualit├®)","oui, pseudonymis├®es",interne
