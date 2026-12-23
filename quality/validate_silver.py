@@ -67,9 +67,11 @@ RULES = {
 context = gx.get_context(mode="ephemeral")
 source = context.data_sources.add_pandas("silver")
 report, all_ok = {}, True
+frames = {}
 
 for table, expectations in RULES.items():
     df = DeltaTable(f"s3://lakehouse/{ZONE}/{table}", storage_options=STORAGE).to_pandas()
+    frames[table] = df
 
     asset = source.add_dataframe_asset(name=table)
     batch_def = asset.add_batch_definition_whole_dataframe(f"{table}_batch")
@@ -96,6 +98,12 @@ for table, expectations in RULES.items():
     all_ok = all_ok and result.success
 
 Path("quality/reports").mkdir(parents=True, exist_ok=True)
+# Intégrité référentielle : chaque commande doit avoir un client
+missing = int((~frames["orders"]["customer_id"].isin(frames["customers"]["customer_id"])).sum())
+print(f"\n=== Intégrité référentielle : commandes sans client = {missing} : {'OK' if missing == 0 else 'ECHEC'} ===")
+report["integrite_orders_customers"] = {"orphelins": missing, "success": missing == 0}
+all_ok = all_ok and missing == 0
+
 Path(f"quality/reports/{ZONE}_report.json").write_text(
     json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"\nRapport enregistré : quality/reports/{ZONE}_report.json")

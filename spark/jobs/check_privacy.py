@@ -9,6 +9,7 @@ orders = spark.read.format("delta").load(S + "orders")
 
 print("colonnes de customers :", cust.columns)
 print("longueurs de customer_id (customers) :", [r[0] for r in cust.select(F.length("customer_id")).distinct().collect()])
+print("longueurs de customer_unique_id      :", [r[0] for r in cust.select(F.length("customer_unique_id")).distinct().collect()])
 print("longueurs de customer_id (orders)    :", [r[0] for r in orders.select(F.length("customer_id")).distinct().collect()])
 print("commandes sans client correspondant  :", orders.join(cust, "customer_id", "left_anti").count())
 cust.select("customer_id", "customer_unique_id", "customer_state").show(3, truncate=30)

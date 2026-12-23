@@ -7,7 +7,7 @@ from common.privacy import pseudonymize
 SPEC = {
     "orders": {
         "pk": ["order_id"],
-        "hash": ["order_id"],
+        "hash": ["customer_id"],
         "cols": {
             "order_id": "string", "customer_id": "string", "order_status": "string",
             "order_purchase_timestamp": "string", "order_approved_at": "string",
