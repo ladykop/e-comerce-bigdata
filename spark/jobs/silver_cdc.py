@@ -108,5 +108,5 @@ for table, spec in SPEC.items():
     silver = silver.withColumn("silver_ts", F.current_timestamp())
 
     path = f"s3a://lakehouse/silver_staging/{table}"
-    silver.write.format("delta").mode("overwrite").save(path)
+    silver.write.format("delta").mode("overwrite").option("overwriteSchema", "true").save(path)
     print(f"{table}: {spark.read.format('delta').load(path).count()} lignes en Silver")

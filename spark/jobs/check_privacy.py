@@ -8,6 +8,10 @@ cust = spark.read.format("delta").load(S + "customers")
 orders = spark.read.format("delta").load(S + "orders")
 
 print("colonnes de customers :", cust.columns)
+dropped = [c for c in ("customer_zip_code_prefix", "customer_city") if c in cust.columns]
+print("colonnes à minimiser encore présentes :", dropped)
+for c in dropped:
+    print(f"  valeurs non nulles dans {c} :", cust.where(F.col(c).isNotNull()).count())
 print("longueurs de customer_id (customers) :", [r[0] for r in cust.select(F.length("customer_id")).distinct().collect()])
 print("longueurs de customer_unique_id      :", [r[0] for r in cust.select(F.length("customer_unique_id")).distinct().collect()])
 print("longueurs de customer_id (orders)    :", [r[0] for r in orders.select(F.length("customer_id")).distinct().collect()])
