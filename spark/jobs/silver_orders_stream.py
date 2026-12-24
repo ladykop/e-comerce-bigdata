@@ -11,7 +11,7 @@ SCHEMA = ("order_id string, customer_id string, product_id string, category stri
           "quantity int, unit_price double, total double, event_ts string")
 
 # 1) Lire Bronze en streaming
-bronze = spark.readStream.format("delta").load("s3a://lakehouse/bronze/stream_orders")
+bronze = spark.readStream.format("delta").option("skipChangeCommits", "true").load("s3a://lakehouse/bronze/stream_orders")
 
 # 2) Parser le JSON, typer la date, dédoublonner
 parsed = (
