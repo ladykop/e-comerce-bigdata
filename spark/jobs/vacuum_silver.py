@@ -9,9 +9,10 @@ for zone in ("silver", "silver_staging"):
         spark.sql(f"VACUUM delta.`s3a://lakehouse/{zone}/{t}` RETAIN 0 HOURS")
         print(f"{zone}/{t} : anciens fichiers supprimés")
 
-# Preuve : la version d'origine (avant pseudonymisation) n'est plus lisible
+# Preuve : on lit une vraie valeur de la version d'origine (avant pseudonymisation)
 try:
-    spark.read.format("delta").option("versionAsOf", 0).load("s3a://lakehouse/silver/customers").count()
-    print("ATTENTION : la version 0 de silver/customers est encore lisible")
+    row = (spark.read.format("delta").option("versionAsOf", 0)
+           .load("s3a://lakehouse/silver/customers").select("customer_id").first())
+    print(f"ATTENTION : version 0 lisible (identifiant de {len(row[0])} caractères)")
 except Exception:
     print("OK : la version 0 de silver/customers n'est plus lisible")
