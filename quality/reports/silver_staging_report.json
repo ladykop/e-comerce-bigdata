@@ -1,6 +1,6 @@
 {
   "orders": {
-    "rows": 99441,
+    "rows": 99434,
     "success": true,
     "checks": [
       {
@@ -41,7 +41,7 @@
     ]
   },
   "order_items": {
-    "rows": 112650,
+    "rows": 112641,
     "success": true,
     "checks": [
       {
@@ -82,7 +82,7 @@
     ]
   },
   "order_payments": {
-    "rows": 103886,
+    "rows": 103878,
     "success": true,
     "checks": [
       {
@@ -116,7 +116,7 @@
     ]
   },
   "customers": {
-    "rows": 99441,
+    "rows": 99434,
     "success": true,
     "checks": [
       {
